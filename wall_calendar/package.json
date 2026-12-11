@@ -1,0 +1,43 @@
+{
+  "name": "Wall Calendar",
+  "version": "1.2.1",
+  "hash": "7c10566d1337",
+  "description": "Today's agenda and upcoming events from up to 3 calendars",
+  "author": "DubMFG",
+  "category": "Information",
+  "requires_internet": false,
+  "urls": [
+    [
+      "plugins/wall_calendar/README.md",
+      "README.md"
+    ],
+    [
+      "plugins/wall_calendar/__init__.py",
+      "__init__.py"
+    ],
+    [
+      "plugins/wall_calendar/cacert.pem",
+      "cacert.pem"
+    ],
+    [
+      "plugins/wall_calendar/config.html",
+      "config.html"
+    ],
+    [
+      "plugins/wall_calendar/feed.py",
+      "feed.py"
+    ],
+    [
+      "plugins/wall_calendar/ical.py",
+      "ical.py"
+    ],
+    [
+      "plugins/wall_calendar/layout.py",
+      "layout.py"
+    ],
+    [
+      "plugins/wall_calendar/thumbnail.png",
+      "thumbnail.png"
+    ]
+  ]
+}

@@ -43,6 +43,7 @@
     "this_is_fine": "This is Fine",
     "trilobite": "Trilobite",
     "tv_static": "TV Static",
+    "wall_calendar": "Wall Calendar",
     "weather": "Weather",
     "who_arted": "Who Arted",
     "yt_subscriber_count": "YouTube Subscriber Count"
@@ -305,6 +306,12 @@
       "author": "Pimoroni",
       "category": "Visualisations",
       "hash": "a2b19cace6c4"
+    },
+    "wall_calendar": {
+      "description": "Today's agenda and upcoming events from up to 3 calendars",
+      "author": "DubMFG",
+      "category": "Information",
+      "hash": "7c10566d1337"
     },
     "weather": {
       "description": "The current weather for your location",
