@@ -1,0 +1,62 @@
+<form method="post" action="/config?plugin={{ plugin }}" data-autosave>
+  <fieldset>
+    <legend>Calendar 1</legend>
+    <output>{{ placeholder.primary.sync_status }}</output>
+    <label>Optional display title
+      <input type="text" name="calendar_name" maxlength="18" placeholder="Calendar 1" value="{{ placeholder.primary.title_html }}">
+    </label>
+    <label>Shared calendar URL
+      <input type="password" name="feed_url" inputmode="url" autocomplete="off"
+             maxlength="2048" spellcheck="false" pattern="(https|webcal)://.+"
+             placeholder="{{ 'URL saved' if placeholder.primary.has_url else 'https://… or webcal://…' }}">
+      <small>Paste an iCalendar subscription link. Leave blank to keep the saved URL.</small>
+    </label>
+  </fieldset>
+  <fieldset>
+    <legend>Calendar 2 (optional)</legend>
+    <output>{{ placeholder.secondary.sync_status }}</output>
+    <label>Optional display title
+      <input type="text" name="second_calendar_name" maxlength="18" placeholder="Calendar 2" value="{{ placeholder.secondary.title_html }}">
+    </label>
+    <label>Shared calendar URL
+      <input type="password" name="second_feed_url" inputmode="url" autocomplete="off"
+             maxlength="2048" spellcheck="false" pattern="(https|webcal)://.+"
+             placeholder="{{ 'URL saved' if placeholder.secondary.has_url else 'https://… or webcal://…' }}">
+      <small>An optional second agenda in the rotation.</small>
+    </label>
+  </fieldset>
+  <fieldset>
+    <legend>Calendar 3 (optional)</legend>
+    <output>{{ placeholder.tertiary.sync_status }}</output>
+    <label>Optional display title
+      <input type="text" name="third_calendar_name" maxlength="18" placeholder="Calendar 3" value="{{ placeholder.tertiary.title_html }}">
+    </label>
+    <label>Shared calendar URL
+      <input type="password" name="third_feed_url" inputmode="url" autocomplete="off"
+             maxlength="2048" spellcheck="false" pattern="(https|webcal)://.+"
+             placeholder="{{ 'URL saved' if placeholder.tertiary.has_url else 'https://… or webcal://…' }}">
+    </label>
+  </fieldset>
+  <fieldset>
+    <legend>Display</legend>
+    <label>Upcoming days
+      <input type="number" name="upcoming_days" min="1" max="{{ placeholder.MAX_UPCOMING_DAYS }}"
+             step="1" required value="{{ placeholder.upcoming_days }}">
+      <small>Choose how many days after today to show for all calendars.</small>
+    </label>
+    <fieldset>
+      <legend>Page transition</legend>
+      <div class="presets">
+        <label><input type="radio" name="page_transition" value="slide" {{ 'checked' if placeholder.page_transition == 'slide' else '' }}> Slide</label>
+        <label><input type="radio" name="page_transition" value="instant" {{ 'checked' if placeholder.page_transition == 'instant' else '' }}> Instant</label>
+      </div>
+    </fieldset>
+    <label><input type="checkbox" name="demo" {{ 'checked' if placeholder.demo else '' }}> Demo mode</label>
+    <small>Use sample events to preview offline. Only calendars with saved URLs appear in a multi-calendar demo.</small>
+  </fieldset>
+</form>
+<form method="post" action="/config?plugin={{ plugin }}" {{ '' if placeholder.primary.has_url or placeholder.secondary.has_url or placeholder.tertiary.has_url else 'hidden' }}>
+  <button type="submit" name="clear_url" value="feed_url" {{ '' if placeholder.primary.has_url else 'hidden' }}>Remove Calendar 1 URL</button>
+  <button type="submit" name="clear_url" value="second_feed_url" {{ '' if placeholder.secondary.has_url else 'hidden' }}>Remove Calendar 2 URL</button>
+  <button type="submit" name="clear_url" value="third_feed_url" {{ '' if placeholder.tertiary.has_url else 'hidden' }}>Remove Calendar 3 URL</button>
+</form>
