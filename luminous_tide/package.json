@@ -1,0 +1,23 @@
+{
+  "name": "Luminous Tide",
+  "version": "0.4.0",
+  "hash": "bb96d4a693c7",
+  "description": "Glowing jellyfish with random motion or a custom JSON feed",
+  "author": "Ash Wu(hSATAC)",
+  "category": "Visualisations",
+  "requires_internet": false,
+  "urls": [
+    [
+      "plugins/luminous_tide/__init__.py",
+      "__init__.py"
+    ],
+    [
+      "plugins/luminous_tide/config.html",
+      "config.html"
+    ],
+    [
+      "plugins/luminous_tide/thumbnail.png",
+      "thumbnail.png"
+    ]
+  ]
+}

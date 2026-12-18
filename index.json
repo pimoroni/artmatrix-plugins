@@ -25,6 +25,7 @@
     "gravity_clock_vaporwave": "Gravity Clock Vaporwave",
     "iss_tracker": "ISS Tracker",
     "kritter": "Kritter",
+    "luminous_tide": "Luminous Tide",
     "magic_portal": "Magic Portal",
     "maze": "Maze",
     "moire": "Moir\u00e9",
@@ -200,6 +201,12 @@
       "author": "Pimoroni",
       "category": "Scenes",
       "hash": "525085b9c370"
+    },
+    "luminous_tide": {
+      "description": "Glowing jellyfish with random motion or a custom JSON feed",
+      "author": "Ash Wu(hSATAC)",
+      "category": "Visualisations",
+      "hash": "bb96d4a693c7"
     },
     "magic_portal": {
       "description": "A glowing portal spiralling into the dark",

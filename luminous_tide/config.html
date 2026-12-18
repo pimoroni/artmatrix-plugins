@@ -1,0 +1,95 @@
+<style>
+  .tide { margin-bottom: 1.25rem; }
+  .tide summary { font-weight: 600; margin-bottom: 0.5rem; }
+  .tide pre { padding: 0.75rem; border-radius: 6px; background: var(--surface); overflow: auto; }
+  .tide .cyan { color: #56efef; }
+  .tide .orange { color: #ffad65; }
+  .tide .violet { color: #e2a1ff; }
+</style>
+
+<div class="tide">
+  <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1rem">
+    <img src="/thumbnail/{{ plugin }}" width="64" height="64" alt="" style="border-radius:6px; image-rendering:pixelated">
+    <div>By Ash Wu(hSATAC)
+      <small><a href="https://github.com/hSATAC" target="_blank" rel="noopener noreferrer">github.com/hSATAC</a></small>
+    </div>
+  </div>
+  <p>Leave the URL blank and the reef will follow its own rhythm. Connect a JSON feed and you can start to recognise little moments from your day in the water.</p>
+  <p>Maybe the <span class="cyan">cyan</span> jellyfish stirs when birds visit your feeder. A <span class="violet">violet</span> ripple might mean a friend across the ocean just sent you a message. You choose what each number means.</p>
+</div>
+
+<form method="post" action="/config?plugin={{ plugin }}" data-autosave>
+  <label>JSON URL (optional)
+    <small>Use a trusted HTTP or HTTPS address the display can reach. Keep passwords, tokens and personal details out of the URL. Only the numbers need to reach the reef.</small>
+    <input type="url" name="data_url" value="{{ placeholder.url_value }}" placeholder="https://example.org/tide.json"
+           pattern="https?://.+" maxlength="512" spellcheck="false" autocomplete="off" autocapitalize="none">
+  </label>
+  <label>Poll interval (seconds)
+    <small>Choose 1 to 3600 seconds. The display checks for new data only while the reef is visible. In counts mode the colony stays active between checks.</small>
+    <input type="number" name="poll_seconds" value="{{ placeholder.poll_seconds }}" min="1" max="3600" step="1" required>
+  </label>
+  <label>
+    <input type="checkbox" name="show_fps" {{ "checked" if placeholder.show_fps else "" }}>
+    Show FPS
+  </label>
+</form>
+
+<div class="tide">
+  <details open>
+    <summary>Start with one count per colour</summary>
+    <p>Give each colour a number you care about. With a 10-second interval, try counting visits, passing bikes or new messages in the last 10 seconds. Start a fresh count each time.</p>
+    <pre>{
+  "counts": {
+    <span class="cyan">"cyan"</span>: 3000,
+    <span class="orange">"orange"</span>: 2,
+    <span class="violet">"violet"</span>: 1
+  }
+}</pre>
+    <p>The reef learns each colour separately. Even if cyan usually sees thousands of events, a change from 2 to 23 can make orange send a wave. Steady activity draws plankton, stirs currents and helps young jellyfish hatch.</p>
+    <small>Use whole numbers from 0 up. Send just the colours you want. Zero or an omitted colour lets that group settle. A wave needs a rise to at least 8 and at least three times the previous count. The first sample sets the baseline.</small>
+  </details>
+  <details>
+    <summary>Connect individual effects to your world</summary>
+    <p>You can also choose a different number for each effect. Here, birds visiting a feeder stir the cyan current and a new message sends a violet ripple. Orange still follows one overall count.</p>
+    <pre>{
+  "counts": {
+    <span class="cyan">"cyan"</span>: {"current": 4},
+    <span class="orange">"orange"</span>: 12,
+    <span class="violet">"violet"</span>: {"wave": 1}
+  }
+}</pre>
+    <p>All three colours support the same four effects. Mix and match them freely.</p>
+    <ul>
+      <li><code>gather</code> draws glowing plankton toward the adult.</li>
+      <li><code>current</code> makes the adult pulse and stirs the water.</li>
+      <li><code>bloom</code> releases sparks and helps a baby hatch. Up to nine young can join the three adults.</li>
+      <li><code>wave</code> sends a ripple through the reef. A positive count requests a wave even without a sudden rise.</li>
+    </ul>
+    <small>Omitted effects count as zero. Only the strongest wave plays. In counts mode waves are spaced at least 8 seconds apart at 20 FPS. Send 0 on the next poll for a one-off ripple.</small>
+  </details>
+  <details>
+    <summary>Change the tide across the whole reef</summary>
+    <p>Try <code>{"tide":85,"counts":{"cyan":12,"orange":6,"violet":8}}</code>. Use a separate slow signal such as the number of people in a park over the last minute. Each colour can still respond to individual events.</p>
+    <p>Set <code>tide</code> to a whole number from 0 to 100 alongside <code>counts</code> or alongside the colours in direct mode. Try 5 for deep blue water, 40 for a sunlit reef, 80 for strong currents and 100 for shimmering plankton ribbons.</p>
+    <small>Changes ease in over a few seconds. A high tide helps young jellyfish thrive when there are blooms. Omit tide to return to 40.</small>
+  </details>
+  <details>
+    <summary>Set exact effect levels from 0 to 100</summary>
+    <p>For direct control, leave out the outer <code>counts</code> key. Use whole numbers from 0 to 100. The reef uses these levels without learning a baseline.</p>
+    <pre>{
+  <span class="cyan">"cyan"</span>: {
+    "gather": 70,
+    "current": 30
+  },
+  <span class="orange">"orange"</span>: {"bloom": 50},
+  <span class="violet">"violet"</span>: {"wave": 80}
+}</pre>
+    <small>Each poll triggers the effects again, mostly in the first 2.5 seconds at 20 FPS. A bloom of 36 or more hatches one baby. Smaller blooms build up over time. A wave in progress finishes first.</small>
+  </details>
+  <details>
+    <summary>Feed requirements and connection problems</summary>
+    <p>Return HTTP 200 with up to 4 KiB of JSON per GET. Include at least one recognised colour with a number or effect. To keep the reef quiet, send <code>{"counts":{"cyan":0}}</code>.</p>
+    <p>If the server is unreachable, slow or sends invalid data, the reef switches to random motion. It tries again at the selected interval and returns to your feed automatically. Clear the URL to stop polling.</p>
+    <small>Settings are saved on the display. Recent counts stay in memory and reset when the plugin reloads. The stock HTTPS client skips certificate verification.</small>
+  </details>
+</div>
